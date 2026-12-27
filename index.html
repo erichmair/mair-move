@@ -14,35 +14,44 @@
   <script src="workouts.js" defer></script>
   <script src="app.js" defer></script>
 </head>
+
 <body>
   <div class="site-shell">
     <header class="topbar">
+         <!--
       <a class="wordmark" href="#home" aria-label="Mair Move home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>mair<span class="wordmark-light">move</span></span></a>
       <div class="topbar-note"><span class="status-dot"></span> YOUR SPACE TO MOVE</div>
+       -->
     </header>
 
     <main id="app" class="main-content" aria-live="polite">
       <section id="home-screen" class="screen home-screen">
+        <!--
         <div class="eyebrow"><span class="eyebrow-line"></span> PERSONAL MOVEMENT SYSTEM <span class="eyebrow-line"></span></div>
         <h1>Make room<br><span>to move.</span></h1>
         <p class="intro-copy">A little movement, one phase at a time.<br>Choose where you want to begin.</p>
-
+        -->
         <div class="phase-panel" aria-label="Workout phases">
-          <div class="panel-heading"><span>YOUR ROUTINE</span><span class="panel-heading-right">01 — 03</span></div>
+     <!-- <div class="panel-heading"><span>YOUR ROUTINE</span><span class="panel-heading-right">01 — 03</span></div> -->
+          <div class="panel-heading"><span>YOUR ROUTINE</span><span class="panel-heading-right"> </span></div>
           <div class="phase-row" data-phase-row="warmup">
-            <div class="phase-info"><span class="phase-index">01</span><div><h2>Warm-up</h2><p>Get ready to move</p></div><span class="completion-check" aria-label="Completed" hidden>✓</span></div>
+      <!--  <div class="phase-info"><span class="phase-index">01</span><div><h2>Warm-up</h2><p>Get ready to move</p></div><span class="completion-check" aria-label="Completed" hidden>✓</span></div> -->
+            <div class="phase-info"><span class="phase-index">A</span><div><h2>Warm-up</h2><p> </p></div><span class="completion-check" aria-label="Completed" hidden>✓</span></div>
             <button class="go-button" data-start-phase="warmup">GO <span aria-hidden="true">↗</span></button>
           </div>
           <div class="phase-row" data-phase-row="strength">
-            <div class="phase-info"><span class="phase-index">02</span><div><h2>Strength</h2><p>Build a little power</p></div><span class="completion-check" aria-label="Completed" hidden>✓</span></div>
+      <!--  <div class="phase-info"><span class="phase-index">02</span><div><h2>Strength</h2><p>Build a little power</p></div><span class="completion-check" aria-label="Completed" hidden>✓</span></div> -->
+            <div class="phase-info"><span class="phase-index">B</span><div><h2>Strength</h2><p> </p></div><span class="completion-check" aria-label="Completed" hidden>✓</span></div>
             <button class="go-button" data-start-phase="strength">GO <span aria-hidden="true">↗</span></button>
           </div>
           <div class="phase-row" data-phase-row="yoga">
-            <div class="phase-info"><span class="phase-index">03</span><div><h2>Yoga</h2><p>Slow down and reset</p></div><span class="completion-check" aria-label="Completed" hidden>✓</span></div>
+       <!-- <div class="phase-info"><span class="phase-index">03</span><div><h2>Yoga</h2><p>Slow down and reset</p></div><span class="completion-check" aria-label="Completed" hidden>✓</span></div>  -->
+            <div class="phase-info"><span class="phase-index">C</span><div><h2>Yoga</h2><p> </p></div><span class="completion-check" aria-label="Completed" hidden>✓</span></div>
             <button class="go-button" data-start-phase="yoga">GO <span aria-hidden="true">↗</span></button>
           </div>
         </div>
-        <p class="home-footnote"><span>✳</span> TAKE IT AT YOUR OWN PACE</p>
+ <!--   <p class="home-footnote"><span>✳</span> TAKE IT AT YOUR OWN PACE</p>  -->
+        <p class="home-footnote"><span></span> </p>
       </section>
 
       <section id="warmup-screen" class="screen workout-screen" hidden>
