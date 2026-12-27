@@ -14,24 +14,6 @@ A minimal, dark-mode guided workout site built with HTML, CSS, and vanilla JavaS
 
 Exercise names, descriptions, and image paths are kept separately in `workouts.js`.
 
-## Run locally
-
-You can open `index.html` directly in a modern browser. For a more representative local web-server experience, use one of these options from the project folder:
-
-### Python
-
-```bash
-python -m http.server 8000
-```
-
-Then open <http://localhost:8000>.
-
-### Visual Studio Code
-
-Open the folder in VS Code and use the Live Server extension, if installed.
-
-The first time you start a timed workout, your browser may require the page to be interacted with before it will play audio. The timer itself does not depend on audio being available.
-
 ## Customize exercises and images
 
 1. Open `workouts.js`.
