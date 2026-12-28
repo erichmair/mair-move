@@ -577,3 +577,16 @@ body {
     margin-top: 30px;
   }
 }
+/* =========================================
+   FINAL THEME REFINEMENTS
+   ========================================= */
+
+/* Keep exercise images properly contained */
+.exercise-image {
+  object-fit: contain;
+}
+
+/* Ensure consistent black/pink styling */
+:root {
+  --green: #DC98A7;
+}
