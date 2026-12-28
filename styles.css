@@ -178,3 +178,403 @@ h1 { margin: 24px 0 15px; font-size: clamp(54px, 8vw, 78px); line-height: .99; l
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
 .exercise-image { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; object-fit: cover; }
+
+
+
+
+
+
+
+
+/* =========================================
+   MAIR MOVE — BLACK / PINK THEME
+   ========================================= */
+
+:root {
+  color-scheme: dark;
+
+  --bg: #000000;
+  --panel: #000000;
+  --panel-soft: #000000;
+
+  --line: rgba(220, 152, 167, 0.45);
+  --line-soft: rgba(220, 152, 167, 0.22);
+
+  --text: #DC98A7;
+  --muted: rgba(220, 152, 167, 0.72);
+  --dim: rgba(220, 152, 167, 0.48);
+
+  --green: #DC98A7;
+  --green-deep: #DC98A7;
+}
+
+/* LIGHT MODE */
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: #DC98A7;
+  --panel: #DC98A7;
+  --panel-soft: #DC98A7;
+
+  --line: rgba(0, 0, 0, 0.45);
+  --line-soft: rgba(0, 0, 0, 0.22);
+
+  --text: #000000;
+  --muted: rgba(0, 0, 0, 0.72);
+  --dim: rgba(0, 0, 0, 0.48);
+
+  --green: #000000;
+  --green-deep: #000000;
+}
+
+/* GLOBAL BACKGROUNDS AND TEXT */
+
+html,
+body {
+  background: var(--bg) !important;
+  color: var(--text);
+}
+
+body {
+  background: var(--bg) !important;
+}
+
+.site-shell {
+  background: var(--bg);
+}
+
+.topbar,
+.site-footer {
+  border-color: var(--line);
+}
+
+.wordmark,
+.wordmark-light,
+.phase-info h2,
+.exercise-details h2,
+.timer-digits,
+.completion-stamp strong {
+  color: var(--text);
+}
+
+.topbar-note,
+.intro-copy,
+.phase-info p,
+.screen-subtitle,
+.exercise-details p,
+.completion-stamp small {
+  color: var(--muted);
+}
+
+/* ACCENTS */
+
+.brand-mark i,
+.status-dot,
+.eyebrow,
+.home-screen h1 span,
+.completion-check,
+.go-button,
+.home-footnote span,
+.footer-dot,
+.title-period,
+.pixel-figure:before,
+.visual-caption b,
+.progress-dot.is-done,
+.progress-dot.is-current,
+.format-line strong,
+.format-line strong,
+.select-wrap span,
+.state-indicator,
+.timer-progress,
+.stamp-star,
+.stamp-check {
+  background-color: var(--green);
+  color: var(--green);
+}
+
+.eyebrow-line {
+  background: var(--line);
+}
+
+.eyebrow,
+.text-button:hover {
+  color: var(--green);
+}
+
+/* MAIN PANELS */
+
+.phase-panel,
+.exercise-card,
+.setup-card,
+.timer-readout,
+.completion-stamp {
+  background: var(--panel) !important;
+  border-color: var(--line);
+}
+
+.panel-heading,
+.exercise-card-top {
+  border-color: var(--line);
+}
+
+.panel-heading,
+.panel-heading-right,
+.phase-index,
+.mono-label,
+.detail-kicker,
+.visual-caption,
+.round-picker label,
+.duration-line,
+.timer-scale,
+.timer-footnote,
+.home-footnote,
+.site-footer,
+.eyebrow-label {
+  color: var(--muted);
+}
+
+.phase-row {
+  border-color: var(--line-soft);
+}
+
+.phase-row:hover {
+  background: rgba(220, 152, 167, 0.07);
+}
+
+/* BUTTONS */
+
+.go-button,
+.secondary-button {
+  border-color: var(--line);
+  color: var(--text);
+}
+
+.go-button:hover {
+  background: var(--text);
+  color: var(--bg);
+}
+
+.primary-button {
+  background: var(--text);
+  color: var(--bg);
+}
+
+.primary-button:hover {
+  background: var(--bg);
+  color: var(--text);
+  border-color: var(--text);
+}
+
+.secondary-button {
+  background: transparent;
+}
+
+.secondary-button:hover {
+  border-color: var(--text);
+  color: var(--text);
+}
+
+/* COMPLETION INDICATORS */
+
+.completion-check {
+  background: var(--text);
+  color: var(--bg);
+}
+
+/* EXERCISE VISUALS */
+
+.exercise-visual {
+  background: var(--bg);
+  background-image:
+    linear-gradient(rgba(220, 152, 167, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(220, 152, 167, 0.07) 1px, transparent 1px);
+}
+
+.visual-grid {
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    rgba(220, 152, 167, 0.10),
+    transparent 62%
+  );
+}
+
+.pixel-sun {
+  background: var(--text);
+  opacity: 0.18;
+  box-shadow:
+    0 0 0 9px rgba(220, 152, 167, 0.06),
+    0 0 0 18px rgba(220, 152, 167, 0.035);
+}
+
+.pixel-figure:before {
+  background: var(--text);
+  box-shadow: 0 0 0 5px rgba(220, 152, 167, 0.08);
+}
+
+.pixel-figure:after,
+.pixel-figure span,
+.pixel-figure i {
+  background: var(--text);
+}
+
+.visual-caption b {
+  background: transparent;
+}
+
+/* PROGRESS INDICATORS */
+
+.progress-dot {
+  background: var(--line-soft);
+}
+
+.progress-dot.is-done,
+.progress-dot.is-current {
+  background: var(--text);
+}
+
+/* SETUP AND SELECTORS */
+
+.select-wrap select {
+  background: var(--bg);
+  color: var(--text);
+  border-color: var(--line);
+}
+
+.select-wrap select:focus {
+  border-color: var(--text);
+}
+
+.format-line b {
+  color: var(--muted);
+}
+
+.duration-line {
+  border-color: var(--line);
+}
+
+/* TIMER */
+
+.timer-state {
+  border-color: var(--line);
+  background: var(--panel);
+  color: var(--text);
+}
+
+.state-on,
+.state-off {
+  border-color: var(--line);
+  background: var(--panel);
+  color: var(--text);
+}
+
+.state-on .state-indicator,
+.state-off .state-indicator {
+  background: var(--text);
+}
+
+.state-hint {
+  color: var(--muted);
+}
+
+.timer-progress-track {
+  background: var(--line-soft);
+}
+
+.timer-progress {
+  background: var(--text);
+}
+
+/* COMPLETION SCREEN */
+
+.completion-symbol {
+  border-color: var(--text);
+  background: var(--panel);
+  color: var(--text);
+}
+
+/* =========================================
+   THEME SWITCH
+   ========================================= */
+
+.theme-control {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 13px;
+  margin: 35px 0 5px;
+}
+
+.theme-label {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 1.5px;
+}
+
+.theme-switch {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.theme-option {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 1px;
+  transition: color 0.2s;
+}
+
+.theme-switch input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.theme-slider {
+  position: relative;
+  display: block;
+  width: 48px;
+  height: 25px;
+  border: 1px solid var(--text);
+  border-radius: 20px;
+  background: transparent;
+  transition: background 0.2s;
+}
+
+.theme-slider::before {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: var(--text);
+  transition: transform 0.2s;
+}
+
+.theme-switch input:checked + .theme-slider::before {
+  transform: translateX(23px);
+}
+
+.theme-switch input:focus-visible + .theme-slider {
+  outline: 2px solid var(--text);
+  outline-offset: 4px;
+}
+
+.theme-switch:has(input:checked) .theme-option:last-child,
+.theme-switch:not(:has(input:checked)) .theme-option:first-child {
+  color: var(--text);
+}
+
+@media (max-width: 600px) {
+  .theme-control {
+    margin-top: 30px;
+  }
+}
