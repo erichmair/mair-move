@@ -4,6 +4,7 @@
   const $ = (selector) => document.querySelector(selector);
   const screens = ['home-screen', 'warmup-screen', 'strength-intro-screen', 'timer-screen', 'complete-screen'];
   const STORAGE_KEY = 'mair-move-completions-v1';
+  const THEME_STORAGE_KEY = 'mair-move-theme-v1';
   const OFF_MS = 20_000;
   const ON_MS = 40_000;
   const state = {
@@ -32,6 +33,49 @@
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.completions)); }
     catch (error) { console.warn('Could not save workout completion state.', error); }
   }
+
+  function setTheme(theme) {
+  const selectedTheme = theme === 'light' ? 'light' : 'dark';
+
+  document.documentElement.dataset.theme = selectedTheme;
+
+  const toggle = $('#theme-toggle');
+  if (toggle) {
+    toggle.checked = selectedTheme === 'light';
+  }
+
+  const themeColor = selectedTheme === 'light'
+    ? '#DC98A7'
+    : '#000000';
+
+  document.querySelector('meta[name="theme-color"]')
+    ?.setAttribute('content', themeColor);
+
+  try {
+    localStorage.setItem(THEME_STORAGE_KEY, selectedTheme);
+  } catch (error) {
+    console.warn('Could not save theme preference.', error);
+  }
+}
+
+function initializeTheme() {
+  let savedTheme = 'dark';
+
+  try {
+    const storedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+    if (storedTheme === 'light' || storedTheme === 'dark') {
+      savedTheme = storedTheme;
+    }
+  } catch (error) {
+    console.warn('Could not load theme preference.', error);
+  }
+
+  setTheme(savedTheme);
+
+  $('#theme-toggle').addEventListener('change', (event) => {
+    setTheme(event.target.checked ? 'light' : 'dark');
+  });
+}
 
   function showScreen(id) {
     screens.forEach((screenId) => { $('#' + screenId).hidden = screenId !== id; });
@@ -299,6 +343,7 @@
   $('#timer-exit').addEventListener('click', goHome);
   $('#complete-exit').addEventListener('click', completeTimedWorkout);
 
+  initializeTheme();
   updateHomeChecks();
   updateDuration();
   showScreen('home-screen');
