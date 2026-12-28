@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101310">
+<!-- <meta name="theme-color" content="#101310"> -->
+  <meta name="theme-color" content="#000000">
   <meta name="description" content="Mair Move — a minimal guided workout space.">
   <title>Mair Move</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -52,6 +53,20 @@
         </div>
  <!--   <p class="home-footnote"><span>✳</span> TAKE IT AT YOUR OWN PACE</p>  -->
         <p class="home-footnote"><span></span> </p>
+        <div class="theme-control"> 
+          <span class="theme-label">APPEARANCE</span> 
+          <label class="theme-switch" for="theme-toggle">
+            <span class="theme-option">DARK</span> 
+            <input 
+              type="checkbox" 
+              id="theme-toggle" 
+              role="switch" 
+              aria-label="Toggle light mode" 
+              > 
+            <span class="theme-slider"></span> 
+            <span class="theme-option">LIGHT</span> 
+          </label> 
+        </div>
       </section>
 
       <section id="warmup-screen" class="screen workout-screen" hidden>
